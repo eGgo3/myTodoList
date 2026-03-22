@@ -7,13 +7,8 @@ interface TodoListProps {
 }
 export default function TodoList({ items, switchHandle }: TodoListProps) {
   const todoItemS = items.map((item: Item) => {
-    //key 必须挂在 map() 直接返回的最外层元素上，而不是组件内部的<li>上
     return <TodoItem key={item.id} item={item} switchHandle={switchHandle} />;
   });
 
-  return (
-    <div className="TodoList">
-      <ul>{todoItemS}</ul>
-    </div>
-  );
+  return <ul className="space-y-3 mb-6">{todoItemS}</ul>;
 }
